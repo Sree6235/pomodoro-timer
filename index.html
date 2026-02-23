@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="container">
+    <header>
+      <div class="logo">🍅</div>
+      <h1>Pomodoro</h1>
+      <p class="tagline">Stay focused, work smarter.</p>
+    </header>
+
+    <div class="mode-tabs">
+      <button class="tab active" id="tab-pomodoro" onclick="setMode('pomodoro')">Pomodoro</button>
+      <button class="tab" id="tab-short" onclick="setMode('short')">Short Break</button>
+      <button class="tab" id="tab-long" onclick="setMode('long')">Long Break</button>
+    </div>
+
+    <div class="timer-card">
+      <svg class="progress-ring" viewBox="0 0 300 300" id="progress-ring">
+        <defs>
+          <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#ff6b6b" />
+            <stop offset="100%" style="stop-color:#feca57" />
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="150" cy="150" r="130" />
+        <circle class="ring-progress" id="ring-progress" cx="150" cy="150" r="130"
+          stroke="url(#ringGradient)" />
+      </svg>
+      <div class="timer-display">
+        <span id="timer-minutes">25</span>
+        <span class="colon">:</span>
+        <span id="timer-seconds">00</span>
+      </div>
+      <div class="session-label" id="session-label">Focus Time</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-icon" id="btn-reset" onclick="resetTimer()" title="Reset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
+      <button class="btn btn-primary" id="btn-start" onclick="toggleTimer()">
+        <span id="btn-label">Start</span>
+      </button>
+      <button class="btn btn-icon" id="btn-skip" onclick="skipSession()" title="Skip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 4 15 12 5 20 5 4"/>
+          <line x1="19" y1="5" x2="19" y2="19"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="session-counter">
+      <div class="dot active" id="dot-1"></div>
+      <div class="dot" id="dot-2"></div>
+      <div class="dot" id="dot-3"></div>
+      <div class="dot" id="dot-4"></div>
+    </div>
+
+    <p class="session-text" id="session-text">Session 1 of 4</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
